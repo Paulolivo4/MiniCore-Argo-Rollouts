@@ -1,0 +1,48 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: minicore-canary
+spec:
+  replicas: 5
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: minicore-canary
+  template:
+    metadata:
+      labels:
+        app: minicore-canary
+    spec:
+      containers:
+        - name: minicore
+          # v1 = app original. v2 = banner nuevo. v3 = version con fallo simulado.
+          image: minicore:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /salud
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 250m
+              memory: 192Mi
+  strategy:
+    canary:
+      steps:
+        # 20 % con pausa indefinida: la promocion es manual (kubectl argo rollouts promote).
+        - setWeight: 20
+        - pause: {}
+        # Luego sube de 20 % en 20 %, con 60 s para validar cada etapa.
+        - setWeight: 40
+        - pause: { duration: 60s }
+        - setWeight: 60
+        - pause: { duration: 60s }
+        - setWeight: 80
+        - pause: { duration: 60s }

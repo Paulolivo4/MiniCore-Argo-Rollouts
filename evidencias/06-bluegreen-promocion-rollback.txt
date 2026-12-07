@@ -1,0 +1,65 @@
+﻿### Promocion manual: kubectl argo rollouts promote minicore-bluegreen
+rollout 'minicore-bluegreen' promoted
+
+### Estado tras promover
+Name:            minicore-bluegreen
+Namespace:       default
+Status:          ✔ Healthy
+Strategy:        BlueGreen
+Images:          minicore:v1
+                 minicore:v2 (stable, active)
+Replicas:
+  Desired:       3
+  Current:       6
+  Updated:       3
+  Ready:         3
+  Available:     3
+
+NAME                                            KIND        STATUS     AGE    INFO
+⟳ minicore-bluegreen                            Rollout     ✔ Healthy  7m37s  
+├──# revision:2                                                               
+│  └──⧉ minicore-bluegreen-7f5fd65dc5           ReplicaSet  ✔ Healthy  50s    stable,active
+│     ├──□ minicore-bluegreen-7f5fd65dc5-4pdzn  Pod         ✔ Running  50s    ready:1/1
+│     ├──□ minicore-bluegreen-7f5fd65dc5-56jt5  Pod         ✔ Running  50s    ready:1/1
+│     └──□ minicore-bluegreen-7f5fd65dc5-zctjj  Pod         ✔ Running  50s    ready:1/1
+└──# revision:1                                                               
+   └──⧉ minicore-bluegreen-79c7fd5856           ReplicaSet  ✔ Healthy  7m37s  delay:14s
+      ├──□ minicore-bluegreen-79c7fd5856-2fx9k  Pod         ✔ Running  7m37s  ready:1/1
+      ├──□ minicore-bluegreen-79c7fd5856-grst2  Pod         ✔ Running  7m37s  ready:1/1
+      └──□ minicore-bluegreen-79c7fd5856-tdkfb  Pod         ✔ Running  7m37s  ready:1/1
+
+### 30 peticiones al Service ACTIVO tras promover
+     30 Versión v2
+
+### ROLLBACK inmediato: kubectl argo rollouts undo minicore-bluegreen
+rollout 'minicore-bluegreen' undo
+
+### Estado tras el rollback
+Name:            minicore-bluegreen
+Namespace:       default
+Status:          ✔ Healthy
+Strategy:        BlueGreen
+Images:          minicore:v1 (stable, active)
+                 minicore:v2
+Replicas:
+  Desired:       3
+  Current:       6
+  Updated:       3
+  Ready:         3
+  Available:     3
+
+NAME                                            KIND        STATUS     AGE   INFO
+⟳ minicore-bluegreen                            Rollout     ✔ Healthy  8m2s  
+├──# revision:3                                                              
+│  └──⧉ minicore-bluegreen-79c7fd5856           ReplicaSet  ✔ Healthy  8m2s  stable,active
+│     ├──□ minicore-bluegreen-79c7fd5856-2fx9k  Pod         ✔ Running  8m2s  ready:1/1
+│     ├──□ minicore-bluegreen-79c7fd5856-grst2  Pod         ✔ Running  8m2s  ready:1/1
+│     └──□ minicore-bluegreen-79c7fd5856-tdkfb  Pod         ✔ Running  8m2s  ready:1/1
+└──# revision:2                                                              
+   └──⧉ minicore-bluegreen-7f5fd65dc5           ReplicaSet  ✔ Healthy  75s   delay:9s
+      ├──□ minicore-bluegreen-7f5fd65dc5-4pdzn  Pod         ✔ Running  75s   ready:1/1
+      ├──□ minicore-bluegreen-7f5fd65dc5-56jt5  Pod         ✔ Running  75s   ready:1/1
+      └──□ minicore-bluegreen-7f5fd65dc5-zctjj  Pod         ✔ Running  75s   ready:1/1
+
+### 30 peticiones al Service ACTIVO tras el rollback
+     30 Versión v1

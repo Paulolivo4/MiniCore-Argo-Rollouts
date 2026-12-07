@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: minicore-bluegreen
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: minicore-bluegreen
+  template:
+    metadata:
+      labels:
+        app: minicore-bluegreen
+    spec:
+      containers:
+        - name: minicore
+          image: minicore:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /salud
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 96Mi
+            limits:
+              cpu: 250m
+              memory: 192Mi
+  strategy:
+    blueGreen:
+      activeService: minicore-active      # trafico de los usuarios
+      previewService: minicore-preview    # version nueva para validar
+      autoPromotionEnabled: false         # la promocion es manual

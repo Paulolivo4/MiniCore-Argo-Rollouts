@@ -1,0 +1,69 @@
+﻿### Rollback 1: abortar el despliegue: kubectl argo rollouts abort minicore-canary
+rollout 'minicore-canary' aborted
+
+### Estado tras abort
+Name:            minicore-canary
+Namespace:       default
+Status:          ✖ Degraded
+Message:         RolloutAborted: Rollout aborted update to revision 3
+Strategy:        Canary
+  Step:          0/8
+  SetWeight:     0
+  ActualWeight:  0
+Images:          minicore:v2 (stable)
+Replicas:
+  Desired:       5
+  Current:       5
+  Updated:       0
+  Ready:         5
+  Available:     5
+
+NAME                                         KIND        STATUS        AGE    INFO
+⟳ minicore-canary                            Rollout     ✖ Degraded    6m13s  
+├──# revision:3                                                               
+│  └──⧉ minicore-canary-7466494997           ReplicaSet  • ScaledDown  53s    canary
+├──# revision:2                                                               
+│  └──⧉ minicore-canary-748cfd95d4           ReplicaSet  ✔ Healthy     5m16s  stable
+│     ├──□ minicore-canary-748cfd95d4-vg8qk  Pod         ✔ Running     5m15s  ready:1/1
+│     ├──□ minicore-canary-748cfd95d4-v9h86  Pod         ✔ Running     4m36s  ready:1/1
+│     ├──□ minicore-canary-748cfd95d4-sg6jr  Pod         ✔ Running     3m28s  ready:1/1
+│     ├──□ minicore-canary-748cfd95d4-qdxlt  Pod         ✔ Running     2m20s  ready:1/1
+│     └──□ minicore-canary-748cfd95d4-vf825  Pod         ✔ Running     16s    ready:1/1
+└──# revision:1                                                               
+   └──⧉ minicore-canary-5875698467           ReplicaSet  • ScaledDown  6m13s  
+
+### 60 peticiones tras abort (todo vuelve a la version estable)
+     60 Versión v2
+
+### Rollback 2: volver la configuracion a la revision anterior: kubectl argo rollouts undo minicore-canary
+rollout 'minicore-canary' undo
+
+### Estado tras undo
+Name:            minicore-canary
+Namespace:       default
+Status:          ✔ Healthy
+Strategy:        Canary
+  Step:          8/8
+  SetWeight:     100
+  ActualWeight:  100
+Images:          minicore:v2 (stable)
+Replicas:
+  Desired:       5
+  Current:       5
+  Updated:       5
+  Ready:         5
+  Available:     5
+
+NAME                                         KIND        STATUS        AGE    INFO
+⟳ minicore-canary                            Rollout     ✔ Healthy     6m38s  
+├──# revision:4                                                               
+│  └──⧉ minicore-canary-748cfd95d4           ReplicaSet  ✔ Healthy     5m41s  stable
+│     ├──□ minicore-canary-748cfd95d4-vg8qk  Pod         ✔ Running     5m40s  ready:1/1
+│     ├──□ minicore-canary-748cfd95d4-v9h86  Pod         ✔ Running     5m1s   ready:1/1
+│     ├──□ minicore-canary-748cfd95d4-sg6jr  Pod         ✔ Running     3m53s  ready:1/1
+│     ├──□ minicore-canary-748cfd95d4-qdxlt  Pod         ✔ Running     2m45s  ready:1/1
+│     └──□ minicore-canary-748cfd95d4-vf825  Pod         ✔ Running     41s    ready:1/1
+├──# revision:3                                                               
+│  └──⧉ minicore-canary-7466494997           ReplicaSet  • ScaledDown  78s    
+└──# revision:1                                                               
+   └──⧉ minicore-canary-5875698467           ReplicaSet  • ScaledDown  6m38s  

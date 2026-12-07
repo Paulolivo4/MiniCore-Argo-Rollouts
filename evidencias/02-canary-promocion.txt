@@ -1,0 +1,41 @@
+﻿### Promocion manual: kubectl argo rollouts promote minicore-canary
+rollout 'minicore-canary' promoted
+[00:00] fase=Progressing paso=2/8 (setWeight 40 %)
+[00:08] fase=Paused paso=3/8 (pausa 60 s al 40 %)
+[01:11] fase=Progressing paso=4/8 (setWeight 60 %)
+[01:19] fase=Paused paso=5/8 (pausa 60 s al 60 %)
+[02:18] fase=Progressing paso=6/8 (setWeight 80 %)
+[02:26] fase=Paused paso=7/8 (pausa 60 s al 80 %)
+[03:25] fase=Progressing paso=8/8 (100 %, promocion completa)
+[03:33] fase=Healthy paso=8/8 (100 %, promocion completa)
+
+### Estado final
+Name:            minicore-canary
+Namespace:       default
+Status:          ✔ Healthy
+Strategy:        Canary
+  Step:          8/8
+  SetWeight:     100
+  ActualWeight:  100
+Images:          minicore:v2 (stable)
+Replicas:
+  Desired:       5
+  Current:       5
+  Updated:       5
+  Ready:         5
+  Available:     5
+
+NAME                                         KIND        STATUS        AGE    INFO
+⟳ minicore-canary                            Rollout     ✔ Healthy     5m11s  
+├──# revision:2                                                               
+│  └──⧉ minicore-canary-748cfd95d4           ReplicaSet  ✔ Healthy     4m14s  stable
+│     ├──□ minicore-canary-748cfd95d4-vg8qk  Pod         ✔ Running     4m13s  ready:1/1
+│     ├──□ minicore-canary-748cfd95d4-v9h86  Pod         ✔ Running     3m34s  ready:1/1
+│     ├──□ minicore-canary-748cfd95d4-sg6jr  Pod         ✔ Running     2m26s  ready:1/1
+│     ├──□ minicore-canary-748cfd95d4-qdxlt  Pod         ✔ Running     78s    ready:1/1
+│     └──□ minicore-canary-748cfd95d4-nzqhx  Pod         ✔ Running     11s    ready:1/1
+└──# revision:1                                                               
+   └──⧉ minicore-canary-5875698467           ReplicaSet  • ScaledDown  5m11s  
+
+### 40 peticiones con v2 al 100 %
+     40 Versión v2

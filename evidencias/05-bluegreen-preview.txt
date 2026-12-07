@@ -1,0 +1,57 @@
+﻿### Estado inicial Blue/Green (v1)
+Name:            minicore-bluegreen
+Namespace:       default
+Status:          ✔ Healthy
+Strategy:        BlueGreen
+Images:          minicore:v1 (stable, active)
+Replicas:
+  Desired:       3
+  Current:       3
+  Updated:       3
+  Ready:         3
+  Available:     3
+
+NAME                                            KIND        STATUS     AGE    INFO
+⟳ minicore-bluegreen                            Rollout     ✔ Healthy  6m46s  
+└──# revision:1                                                               
+   └──⧉ minicore-bluegreen-79c7fd5856           ReplicaSet  ✔ Healthy  6m46s  stable,active
+      ├──□ minicore-bluegreen-79c7fd5856-2fx9k  Pod         ✔ Running  6m46s  ready:1/1
+      ├──□ minicore-bluegreen-79c7fd5856-grst2  Pod         ✔ Running  6m46s  ready:1/1
+      └──□ minicore-bluegreen-79c7fd5856-tdkfb  Pod         ✔ Running  6m46s  ready:1/1
+
+### Lanzar v2: kubectl argo rollouts set image minicore-bluegreen minicore=minicore:v2
+rollout "minicore-bluegreen" image updated
+
+### Pausado: v2 en preview, sin promover
+Name:            minicore-bluegreen
+Namespace:       default
+Status:          ॥ Paused
+Message:         BlueGreenPause
+Strategy:        BlueGreen
+Images:          minicore:v1 (stable, active)
+                 minicore:v2 (preview)
+Replicas:
+  Desired:       3
+  Current:       6
+  Updated:       3
+  Ready:         3
+  Available:     3
+
+NAME                                            KIND        STATUS     AGE    INFO
+⟳ minicore-bluegreen                            Rollout     ॥ Paused   7m12s  
+├──# revision:2                                                               
+│  └──⧉ minicore-bluegreen-7f5fd65dc5           ReplicaSet  ✔ Healthy  25s    preview
+│     ├──□ minicore-bluegreen-7f5fd65dc5-4pdzn  Pod         ✔ Running  25s    ready:1/1
+│     ├──□ minicore-bluegreen-7f5fd65dc5-56jt5  Pod         ✔ Running  25s    ready:1/1
+│     └──□ minicore-bluegreen-7f5fd65dc5-zctjj  Pod         ✔ Running  25s    ready:1/1
+└──# revision:1                                                               
+   └──⧉ minicore-bluegreen-79c7fd5856           ReplicaSet  ✔ Healthy  7m12s  stable,active
+      ├──□ minicore-bluegreen-79c7fd5856-2fx9k  Pod         ✔ Running  7m12s  ready:1/1
+      ├──□ minicore-bluegreen-79c7fd5856-grst2  Pod         ✔ Running  7m12s  ready:1/1
+      └──□ minicore-bluegreen-79c7fd5856-tdkfb  Pod         ✔ Running  7m12s  ready:1/1
+
+### 30 peticiones al Service ACTIVO (usuarios)
+     30 Versión v1
+
+### 30 peticiones al Service PREVIEW (validacion)
+     30 Versión v2

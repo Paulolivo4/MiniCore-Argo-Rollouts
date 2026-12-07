@@ -1,0 +1,62 @@
+﻿### Estado inicial: MiniCore v1 estable
+Name:            minicore-canary
+Namespace:       default
+Status:          ✔ Healthy
+Strategy:        Canary
+  Step:          8/8
+  SetWeight:     100
+  ActualWeight:  100
+Images:          minicore:v1 (stable)
+Replicas:
+  Desired:       5
+  Current:       5
+  Updated:       5
+  Ready:         5
+  Available:     5
+
+NAME                                         KIND        STATUS     AGE  INFO
+⟳ minicore-canary                            Rollout     ✔ Healthy  57s  
+└──# revision:1                                                          
+   └──⧉ minicore-canary-5875698467           ReplicaSet  ✔ Healthy  57s  stable
+      ├──□ minicore-canary-5875698467-8zxq4  Pod         ✔ Running  57s  ready:1/1
+      ├──□ minicore-canary-5875698467-9cd8v  Pod         ✔ Running  57s  ready:1/1
+      ├──□ minicore-canary-5875698467-fcpxs  Pod         ✔ Running  57s  ready:1/1
+      ├──□ minicore-canary-5875698467-n7rwf  Pod         ✔ Running  57s  ready:1/1
+      └──□ minicore-canary-5875698467-tsgxn  Pod         ✔ Running  57s  ready:1/1
+
+### Lanzar v2: kubectl argo rollouts set image minicore-canary minicore=minicore:v2
+rollout "minicore-canary" image updated
+
+### Rollout en pausa al 20 % (promocion manual pendiente)
+Name:            minicore-canary
+Namespace:       default
+Status:          ॥ Paused
+Message:         CanaryPauseStep
+Strategy:        Canary
+  Step:          1/8
+  SetWeight:     20
+  ActualWeight:  20
+Images:          minicore:v1 (stable)
+                 minicore:v2 (canary)
+Replicas:
+  Desired:       5
+  Current:       5
+  Updated:       1
+  Ready:         5
+  Available:     5
+
+NAME                                         KIND        STATUS     AGE  INFO
+⟳ minicore-canary                            Rollout     ॥ Paused   83s  
+├──# revision:2                                                          
+│  └──⧉ minicore-canary-748cfd95d4           ReplicaSet  ✔ Healthy  26s  canary
+│     └──□ minicore-canary-748cfd95d4-vg8qk  Pod         ✔ Running  25s  ready:1/1
+└──# revision:1                                                          
+   └──⧉ minicore-canary-5875698467           ReplicaSet  ✔ Healthy  83s  stable
+      ├──□ minicore-canary-5875698467-9cd8v  Pod         ✔ Running  83s  ready:1/1
+      ├──□ minicore-canary-5875698467-fcpxs  Pod         ✔ Running  83s  ready:1/1
+      ├──□ minicore-canary-5875698467-n7rwf  Pod         ✔ Running  83s  ready:1/1
+      └──□ minicore-canary-5875698467-tsgxn  Pod         ✔ Running  83s  ready:1/1
+
+### 60 peticiones al Service con el canary al 20 %
+     46 Versión v1
+     14 Versión v2
