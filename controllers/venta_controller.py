@@ -6,6 +6,13 @@ from datetime import datetime
 
 main_blueprint = Blueprint('main', __name__)
 
+VERSION = 'v1'
+
+
+@main_blueprint.route('/salud')
+def salud():
+    return 'ok'
+
 @main_blueprint.route('/', methods=['GET', 'POST'])
 def resumen_comisiones():
     comisiones = []
@@ -39,4 +46,4 @@ def resumen_comisiones():
             'porcentaje': porcentaje,
             'comision': comision
         })
-    return render_template('index.html', comisiones=comisiones, fecha_inicio=fecha_inicio, fecha_fin=fecha_fin)
+    return render_template('index.html', comisiones=comisiones, fecha_inicio=fecha_inicio, fecha_fin=fecha_fin, version=VERSION)
