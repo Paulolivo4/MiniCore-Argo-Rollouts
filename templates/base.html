@@ -10,9 +10,12 @@
         th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
         th { background: #f0f0f0; }
         form { margin-bottom: 20px; }
+        .banner { background: #0b7285; color: #fff; padding: 10px 16px; border-radius: 6px; margin-bottom: 16px; }
+        th { background: #d0ebff; }
     </style>
 </head>
 <body>
+    <div class="banner">Nuevo en v2: resumen de comisiones renovado</div>
     <h1>MiniCore Vendedores</h1>
     {% block content %}{% endblock %}
     <p class="version">Versión {{ version }}</p>

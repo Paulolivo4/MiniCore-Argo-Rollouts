@@ -6,7 +6,7 @@ from datetime import datetime
 
 main_blueprint = Blueprint('main', __name__)
 
-VERSION = 'v1'
+VERSION = 'v2'
 
 
 @main_blueprint.route('/salud')
