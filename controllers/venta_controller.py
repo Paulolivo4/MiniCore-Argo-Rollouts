@@ -3,10 +3,11 @@ from models.vendedor import Vendedor
 from models.venta import Venta
 from models.regla import Regla
 from datetime import datetime
+import random
 
 main_blueprint = Blueprint('main', __name__)
 
-VERSION = 'v2'
+VERSION = 'v3'
 
 
 @main_blueprint.route('/salud')
@@ -15,6 +16,9 @@ def salud():
 
 @main_blueprint.route('/', methods=['GET', 'POST'])
 def resumen_comisiones():
+    # Fallo simulado para la demostración de rollback: la página falla de forma intermitente.
+    if random.random() < 0.5:
+        raise RuntimeError('Error simulado en v3')
     comisiones = []
     fecha_inicio = request.form.get('fecha_inicio')
     fecha_fin = request.form.get('fecha_fin')
